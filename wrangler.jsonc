@@ -1,12 +1,26 @@
 // Cloudflare Workers static-assets deployment. `npx wrangler deploy` uploads
 // dist/ after `pnpm build`; _headers and _redirects inside dist/ are honoured.
+// worker/index.js sits in front of the pages for Pocket Analytics (/_p/*).
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "abjelosevic-site",
   "compatibility_date": "2026-10-14",
+  "compatibility_flags": ["global_fetch_strictly_public"],
+  "main": "worker/index.js",
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
     "not_found_handling": "404-page",
-    "html_handling": "auto-trailing-slash"
+    "html_handling": "auto-trailing-slash",
+    // The Worker sees pages so it can tell Pocket Analytics about robots; the
+    // fingerprinted files and the CV go straight to the files.
+    "run_worker_first": ["/*", "!/_astro/*", "!/cv/*"]
+  },
+  // Pocket Analytics (visit counting without cookies); the proxy key is a secret: wrangler secret put PA_KEY
+  "vars": {
+    "PA_URL": "https://stats.pockethomelab.net"
+  },
+  "observability": {
+    "enabled": true
   }
 }
