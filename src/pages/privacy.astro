@@ -13,13 +13,14 @@ const base = import.meta.env.BASE_URL;
     <p>
       This website is run by {profile.name}, {profile.location}
       (<a href={`mailto:${profile.email}`}>{profile.email}</a>). It counts its visits with Pocket Analytics, which runs on
-      my own server. Nothing is read from or stored in your browser: no cookies, no IDs.
+      my own server. Nothing is stored in your browser: no cookies, no IDs. The counter only measures how the page is used: time on page, how far you scroll, page width and loading speed.
     </p>
     <ul>
       <li><strong>What is recorded:</strong> the pages you open and how long you read them, the site that linked to you, your IP address and the network it belongs to (your internet provider or company), your approximate location (city, postal code and rough coordinates), and your browser, device type and language, as your browser sends them with every request.</li>
       <li><strong>Why:</strong> to see which parts of the site are read, where visitors come from, and to spot abuse. This is my legitimate interest in running the site.</li>
       <li><strong>How long:</strong> the IP address, network, location and device details are deleted after <strong>90 days</strong>. What remains is anonymous (which pages were read, and from which country).</li>
       <li><strong>Who sees it:</strong> only me. It is not shared with anyone, sold or used for advertising.</li>
+      <li><strong>Where it is kept:</strong> on a rented server at AlphaVPS in Bulgaria (EU). The site and its traffic go through Cloudflare, which delivers the pages.</li>
       <li><strong>If your browser asks not to be tracked</strong> (Global Privacy Control or Do Not Track), the visit is counted but none of these details are kept.</li>
       <li><strong>To stop being counted entirely,</strong> open <a href={`${base}?pocket_ignore=1`}>this link</a> once. It saves a single “don't count me” flag in your browser, at your request.</li>
       <li><strong>Your rights:</strong> you can ask what is held about you, or ask for it to be deleted, by writing to <a href={`mailto:${profile.email}`}>{profile.email}</a>.</li>
