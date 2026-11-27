@@ -1,7 +1,7 @@
 // abjelosevic.com: static files, plus /_p/* for Pocket Analytics. The
 // visit counter's script and its hits go through this domain (so ad blockers
-// leave them alone), and the visitor's place comes from Cloudflare. Nothing
-// here sets a cookie; the analytics box never sees the visitor's IP stored.
+// leave them alone), and the visitor's place and network come from Cloudflare.
+// Pocket Analytics keeps the IP address and the browser's own ID (data-identify).
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url)
@@ -55,6 +55,11 @@ async function event(request, env) {
         'Content-Type': 'text/plain', 'User-Agent': h.get('User-Agent') || '', 'Accept-Language': h.get('Accept-Language') || '',
         'X-Pocket-Proxy-Key': env.PA_KEY || '', 'X-Pocket-Client-IP': h.get('CF-Connecting-IP') || '',
         'X-Pocket-Country': cf.country || '', 'X-Pocket-Region': cf.region || '', 'X-Pocket-City': cf.city || '',
+        'X-Pocket-Postal': cf.postalCode || '', 'X-Pocket-Lat': cf.latitude || '', 'X-Pocket-Lon': cf.longitude || '',
+        'X-Pocket-ASN': String(cf.asn || ''), 'X-Pocket-Org': cf.asOrganization || '', 'X-Pocket-Timezone': cf.timezone || '',
+        'X-Pocket-Continent': cf.continent || '', 'X-Pocket-Metro': cf.metroCode || '', 'X-Pocket-Colo': cf.colo || '',
+        'X-Pocket-HTTP': cf.httpProtocol || '', 'X-Pocket-TLS': cf.tlsVersion || '', 'X-Pocket-RTT': String(cf.clientTcpRtt || ''),
+        'DNT': h.get('DNT') || '', 'Sec-GPC': h.get('Sec-GPC') || '',
       },
     })
   } catch {}
