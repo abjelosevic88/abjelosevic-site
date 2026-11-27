@@ -17,7 +17,8 @@ export default {
 // never run the counter's script. Pocket Analytics is told
 // which page each one read: the page and the robot's name, nothing else.
 // People's browsers are left out here, and Analytics checks again.
-const ROBOT = /bot|crawl|spider|slurp|GPT|OAI-|Claude|anthropic|Perplexity|Mistral|facebookexternalhit|meta-external|WhatsApp|Preview|Iframely|Embedly|Mastodon|Bluesky|curl\/|wget\/|python|aiohttp|httpx|Go-http|okhttp|axios|node-fetch|undici|libwww|Scrapy|uptime|monitor|lighthouse|pagespeed|headless|feed|rss/i
+// Kept in step with Pocket Analytics' robot names (internal/ua/robots.go): anything named there is sent.
+const ROBOT = /bot|crawl|spider|slurp|GPT|OAI-|Claude|anthropic|Perplexity|Mistral|cohere|Diffbot|NovaAct|Omgili|img2dataset|Firecrawl|Gemini-Deep-Research|Google-|GoogleOther|GoogleAgent|Storebot-Google|facebookexternalhit|Facebot|facebookcatalog|meta-external|WhatsApp|Preview|Iframely|Embedly|opengraph|MetaInspector|vkShare|Pinterest\/0\.|Mastodon|Pleroma|Akkoma|Misskey|Bluesky|Cardyb|Yeti\/|Sogou|Qwantify|ia_archiver|Screaming Frog|SEOkicks|serpapi|SISTRIX|seobility|Seekport|SERanking|Pingdom|Better Uptime|BetterStack|PTST|GTmetrix|StatusCake|Site24x7|Datadog|NewRelic|Checkly|HetrixTools|Freshping|Feedly|FreshRSS|Miniflux|NetNewsWire|Feedbin|Inoreader|NewsBlur|curl\/|wget\/|python|aiohttp|httpx|Go-http|java\/|okhttp|axios|node-fetch|undici|httpclient|libwww|Scrapy|Ruby\/|PHP\/|Faraday|Guzzle|Postman|insomnia|uptime|monitor|lighthouse|pagespeed|headless|phantom|puppeteer|playwright|selenium|cypress|feed|rss/i
 const ASSET = /\.(css|m?js|map|png|jpe?g|gif|svg|webp|avif|ico|woff2?|ttf|otf|mp4|webm|mp3|wasm|webmanifest)$/i
 
 function robot(request, url, env, ctx) {

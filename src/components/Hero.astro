@@ -3,14 +3,15 @@ import { Image } from 'astro:assets';
 import Icons from './Icons.astro';
 import { profile, stats, pocketHomelab } from '../data/site';
 import avatar from '../assets/avatar.jpg';
+import { pocketLink, cvTrack } from '../data/track';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 
-<section class="hero" id="top">
+<section class="hero" id="top" data-pocket-section="Hero">
   <div class="hero__bg" aria-hidden="true"></div>
   <div class="container hero__inner">
     <div class="hero__text">
-      <a class="hero__badge" href={pocketHomelab.url} target="_blank" rel="noopener">
+      <a class="hero__badge" {...pocketLink(pocketHomelab.url, 'hero')} target="_blank" rel="noopener">
         <span class="dot" aria-hidden="true"></span>
         Currently building {pocketHomelab.name}
         <Icons name="arrow" />
@@ -33,7 +34,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           <Icons name="mail" />
           Email
         </a>
-        <a class="btn" href={`${base}${profile.cv}`} download>
+        <a class="btn" href={`${base}${profile.cv}`} download {...cvTrack('hero')}>
           <Icons name="file" />
           CV (PDF)
         </a>
