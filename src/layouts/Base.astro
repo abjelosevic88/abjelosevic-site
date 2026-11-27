@@ -90,8 +90,8 @@ const jsonLd = [
 
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 
-    <!-- Pocket Analytics (with data-device: IP, network, screen; no browser ID), served through this domain by worker/index.js. -->
-    <script is:inline defer data-domain="abjelosevic.com" data-device data-api="/_p/event" src="/_p/script.js"></script>
+    <!-- Pocket Analytics (IP and network from the server side; nothing read from the browser), served through this domain by worker/index.js. -->
+    <script is:inline defer data-domain="abjelosevic.com" data-api="/_p/event" src="/_p/script.js"></script>
 
     <!-- Dark is the default; apply a saved light preference before first paint. -->
     <script is:inline>
