@@ -1,7 +1,8 @@
 // abjelosevic.com: static files, plus /_p/* for Pocket Analytics. The
 // visit counter's script and its hits go through this domain (so ad blockers
 // leave them alone), and the visitor's place and network come from Cloudflare.
-// Pocket Analytics keeps the IP address and the browser's own ID (data-identify).
+// Pocket Analytics keeps the IP address and network (data-device); nothing is
+// stored in the browser, and GPC / Do Not Track are passed on and honoured.
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url)
