@@ -1,0 +1,458 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import { profile } from '../data/site';
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const title = `Hardware KVM, Terminal-over-HDMI & AI Bridge — ${profile.name}`;
+const description =
+  'Architecture overview of a private Raspberry Pi 4 hardware KVM stack: zero-copy V4L2 1080p50 WebRTC streaming, 16 ms OCR terminal-over-HDMI, and a first-class Pocket AI bridge with zero software on the target machine.';
+
+const articleLd = {
+  '@context': 'https://schema.org',
+  '@type': 'TechArticle',
+  headline: 'Hardware KVM, Terminal-over-HDMI & AI Bridge on a Raspberry Pi 4',
+  description,
+  author: { '@id': `${profile.url}/#person` },
+  inLanguage: 'en',
+  datePublished: '2026-12-25',
+  keywords: ['Raspberry Pi 4', 'KVM', 'V4L2', 'DMABUF', 'WebRTC', 'H.264', 'USB HID', 'OCR', 'Go', 'Self-hosting'],
+};
+
+const metrics = [
+  { value: '1080p50', label: 'zero-copy hardware H.264 over WebRTC' },
+  { value: '~16 ms', label: 'full-screen terminal OCR (2,141 chars, 0 errors)' },
+  { value: '~17% CPU', label: 'Pi 4 load vs ~250% software encoding' },
+  { value: '0 software', label: 'installed on the target workstation' },
+];
+
+const evolution = [
+  {
+    stage: '1 · Hardware MJPEG',
+    transport: 'HTTP multipart',
+    bandwidth: '~48 Mb/s @ 1080p',
+    cpu: 'Low',
+    result: 'Razor sharp on LAN, saturated remote links and lagged seconds behind.',
+  },
+  {
+    stage: '2 · Software H.264 fMP4',
+    transport: 'WebSocket + MSE',
+    bandwidth: '~1.5–4 Mb/s',
+    cpu: '~250–324%',
+    result: '200× lighter idle bandwidth, but ~125–590 ms browser buffer lag and heavy CPU.',
+  },
+  {
+    stage: '3 · FFmpeg V4L2 H.264',
+    transport: 'WebRTC (720p/1080p)',
+    bandwidth: '~4–8 Mb/s',
+    cpu: '~58%',
+    result: 'Big latency drop, still paid userspace frame-copy and pipeline overhead.',
+  },
+  {
+    stage: '4 · Zero-Copy V4L2 DMABUF',
+    transport: 'WebRTC + DataChannels',
+    bandwidth: '1–14 Mb/s adaptive',
+    cpu: '~17% (0% paused)',
+    result: '1920×1080 @ 50 fps, ~6–14 ms buffer, ~3 ms LAN RTT, crisp text in High Profile.',
+  },
+];
+---
+
+<Base title={title} description={description} ogType="article" extraJsonLd={articleLd}>
+  <Header />
+  <main id="main" class="article-page">
+    <article class="container article" data-pocket-section="KVM Stack">
+      <header class="article__head reveal">
+        <a class="back-link" href={base}>← Back to abjelosevic.com</a>
+        <p class="eyebrow">Architecture write-up · Private hardware build</p>
+        <h1>One Raspberry Pi, Three Remote Interfaces: Zero-Copy KVM, Terminal-over-HDMI &amp; an AI Bridge</h1>
+        <p class="article__lede">
+          How I turned a Raspberry Pi 4, an HDMI-to-CSI capture board and USB-C gadget emulation into a 1080p50 browser
+          desktop, a native low-bandwidth terminal over video, and a first-class remote machine inside Pocket AI —
+          without installing a single agent, daemon, or tunnel on the target computer.
+        </p>
+        <div class="notice">
+          <strong>Closed-source note:</strong> The Raspberry Pi hardware stack described here is a private personal
+          build. This page shares the high-level architecture, engineering tradeoffs and measured benchmarks — no
+          source code or private infrastructure details are published.
+        </div>
+        <div class="tags">
+          <span class="chip chip--accent">Raspberry Pi 4</span>
+          <span class="chip chip--accent">V4L2 DMABUF</span>
+          <span class="chip chip--accent">WebRTC</span>
+          <span class="chip">USB HID Gadget</span>
+          <span class="chip">Terminal OCR</span>
+          <span class="chip">Go</span>
+        </div>
+      </header>
+
+      <section class="metrics reveal" aria-label="Measured performance">
+        {
+          metrics.map((m) => (
+            <div class="metric">
+              <span class="metric__val">{m.value}</span>
+              <span class="metric__lbl">{m.label}</span>
+            </div>
+          ))
+        }
+      </section>
+
+      <section class="article__sec reveal" data-pocket-section="KVM Problem">
+        <h2>01 · The Constraint</h2>
+        <p>
+          Normally, remote work against a workstation is a solved problem: turn on SSH, run a screen-sharing daemon, or
+          install a mesh VPN client. On a locked-down machine, none of those exist. The only interfaces that always work
+          are the physical ones the hardware already speaks: <strong>an HDMI display output</strong> and
+          <strong>a USB keyboard and mouse</strong>.
+        </p>
+        <p>
+          Commercial IP-KVM appliances solve the basic screen-and-mouse part, but they stop at streaming video pixels.
+          What I actually wanted was a cohesive stack on a single Raspberry Pi 4 that adapts to how I work throughout the
+          day:
+        </p>
+        <ul class="list">
+          <li><strong>Full GUI control in a browser</strong> that feels native — sharp 1080p text, smooth scrolling, instant screenshots and copy/paste, and zero lag over both LAN and remote networks.</li>
+          <li><strong>A real local terminal</strong> when I am only living in the shell — crisp native fonts, local scrollback and search, without burning megabits streaming static pixels.</li>
+          <li><strong>First-class AI coding sessions</strong> from Pocket AI on my laptop or phone, treating the isolated machine like any other remote dev box with live hardware health and browsable folders.</li>
+        </ul>
+      </section>
+
+      <section class="article__sec reveal" data-pocket-section="KVM Architecture">
+        <h2>02 · High-Level Architecture</h2>
+        <p>
+          Everything connects over a private encrypted peer-to-peer mesh (Tailscale). The Raspberry Pi 4 sits physically
+          next to the target machine with only two cables between them: HDMI into a TC358743 CSI-2 capture bridge, and
+          USB-C OTG acting as a composite HID keyboard and mouse.
+        </p>
+        <pre class="diagram" role="img" aria-label="System architecture diagram showing personal devices connecting over Tailscale to three services on a Raspberry Pi 4, which connects to the target workstation over physical HDMI and USB-C only"><code>┌─────────────────────────────────────────────────────────────────────────┐
+│                        Personal Laptop / Phone                          │
+│                                                                         │
+│   ┌───────────────────┐  ┌─────────────────────┐  ┌──────────────────┐  │
+│   │   Browser KVM     │  │  Native Terminal    │  │    Pocket AI     │  │
+│   │ WebRTC + Controls │  │  CLI Client (macOS) │  │ KVM Machine UI   │  │
+│   └─────────┬─────────┘  └──────────┬──────────┘  └────────┬─────────┘  │
+└─────────────┼───────────────────────┼──────────────────────┼────────────┘
+              │  Encrypted P2P mesh (Tailscale)              │
+              ▼                       ▼                      ▼
+┌─────────────────────────────────────────────────────────────────────────┐
+│                     Raspberry Pi 4 Hardware Bridge                      │
+│                                                                         │
+│   ┌───────────────────┐  ┌─────────────────────┐  ┌──────────────────┐  │
+│   │  Video &amp; Input    │  │  Terminal OCR       │  │  AI Bridge Shim  │  │
+│   │  Zero-copy V4L2   │  │  Daemon             │  │  Session + Live  │  │
+│   │  DMABUF → H.264   │  │  2-stage cell grid  │  │  Folder Listing  │  │
+│   │  + DataChannels   │  │  + binary cell diff │  │  + Stream Framing│  │
+│   └─────────┬─────────┘  └──────────┬──────────┘  └────────┬─────────┘  │
+│             └───────────────────────┼──────────────────────┘            │
+│                      Single-owner capture arbitration                   │
+│             ┌───────────────────────┴──────────────────────┐            │
+│             ▼                                              ▼            │
+│   [ TC358743 HDMI-to-CSI ]                     [ USB-C Composite HID ]  │
+│   1920×1080 @ 50 fps, EDID                     Keyboard + Abs/Rel Mouse │
+└─────────────┬──────────────────────────────────────────────┬────────────┘
+              │              Physical cables only            │
+              │           (zero software on target)          │
+              ▼                                              ▼
+┌─────────────────────────────────────────────────────────────────────────┐
+│                           Target Workstation                            │
+└─────────────────────────────────────────────────────────────────────────┘</code></pre>
+      </section>
+
+      <section class="article__sec reveal" data-pocket-section="KVM Video">
+        <h2>03 · Pillar 1: Zero-Copy Browser KVM</h2>
+        <p>
+          Getting a browser KVM to feel genuinely fast — not just "usable in an emergency" — took four full pipeline
+          iterations. Every bottleneck turned out to be measurable once I stopped guessing and benchmarked each link.
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Stage</th>
+                <th>Transport</th>
+                <th>Bandwidth</th>
+                <th>Pi CPU</th>
+                <th>Outcome</th>
+              </tr>
+            </thead>
+            <tbody>
+              {
+                evolution.map((row) => (
+                  <tr>
+                    <td><strong>{row.stage}</strong></td>
+                    <td>{row.transport}</td>
+                    <td>{row.bandwidth}</td>
+                    <td>{row.cpu}</td>
+                    <td>{row.result}</td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+
+        <h3>What made the difference</h3>
+        <ul class="list">
+          <li><strong>Zero-copy V4L2 DMABUF pipeline:</strong> Raw frames from the CSI capture device are exported as DMA-BUF file descriptors and queued directly into the Pi's hardware H.264 M2M encoder with a single frame in flight — zero userspace pixel copies and zero lookahead delay.</li>
+          <li><strong>High Profile + WireGuard-sized RTP packets:</strong> Negotiating H.264 High / Constrained High at level 4.2 with low minimum QP keeps small code fonts crisp, while sizing RTP packets to 1,180 bytes avoids IP fragmentation inside Tailscale's 1,280-byte WireGuard MTU.</li>
+          <li><strong>Split WebRTC DataChannels for input:</strong> Unordered, zero-retransmit UDP carries mouse pointer movement (so a dropped packet never stalls the cursor), while a reliable ordered channel carries clicks, scrolling and keystrokes directly peer-to-peer.</li>
+          <li><strong>Adaptive bitrate without encoder restarts:</strong> Live V4L2 bitrate controls scale smoothly between 1 Mb/s and 14 Mb/s based on packet loss and jitter buffer delay — staying on low-CPU hardware encoding instead of demoting to heavy software x264.</li>
+          <li><strong>Everyday desktop ergonomics:</strong> Automatic border/letterbox detection keeps absolute pointer alignment accurate to the edges without manual calibration; proportional multi-notch wheel scaling handles both discrete mouse clicks and trackpad flicks; a draggable floating dock gives one-click access to area screenshots, remote copy/paste and image transfer.</li>
+          <li><strong>Background auto-pause &amp; watchdog:</strong> Switching away from the browser tab for 15 seconds automatically stops capture and encoding (dropping the Pi to ~0% load and ~48 °C while keeping the HDMI EDID lock active so the target display stays awake). A hardware-encoder stall watchdog silently reopens the encoder if the Pi's VideoCore driver ever drops a DMA buffer during multi-hour sessions.</li>
+        </ul>
+      </section>
+
+      <section class="article__sec reveal" data-pocket-section="KVM Terminal">
+        <h2>04 · Pillar 2: Native Terminal-over-HDMI</h2>
+        <p>
+          Even a great 1080p50 video stream is overkill when all you want is a shell. Streaming video means compressed
+          glyphs, no local font rendering, no native scrollback, and megabits of traffic just to blink a cursor.
+        </p>
+        <p>
+          Instead, I built a standalone terminal streamer that treats the HDMI feed as a structured character grid:
+        </p>
+        <ul class="list">
+          <li><strong>One-time font calibration:</strong> The target terminal displays a known character chart once; the Pi extracts exact cell geometry and glyph templates into a reusable profile.</li>
+          <li><strong>Two-stage sub-frame OCR:</strong> On each captured frame, a coarse 4×4 pre-filter narrows candidate glyphs before fine pixel matching. A dense full-screen <code>htop</code> frame (2,141 characters) recognizes in <strong>~16 ms with zero errors</strong>.</li>
+          <li><strong>Binary cell-diff protocol:</strong> Only changed cells and cursor coordinates travel over the WebSocket into a native macOS CLI client, giving crisp native terminal fonts, 5,000-line local scrollback, interactive search, and multiline paste protection.</li>
+          <li><strong>Pre-flight screen safety:</strong> Before sending a single automated USB keystroke, the daemon checks that a calibrated terminal grid actually fits the live HDMI frame. If a browser, chat window or lock screen is in front, it refuses immediately instead of blindly typing into the wrong app.</li>
+        </ul>
+      </section>
+
+      <section class="article__sec reveal" data-pocket-section="KVM AI">
+        <h2>05 · Pillar 3: First-Class KVM Machines in Pocket AI</h2>
+        <p>
+          The final piece connects that same HDMI + USB-C bridge into <strong>Pocket AI</strong>, my self-hosted web and
+          mobile interface for coding agents. Instead of pretending the Pi is a regular SSH Linux host (which produces
+          broken CLI checks, wrong model lists and useless login prompts), Pocket AI now treats a
+          <strong>KVM bridge</strong> as its own machine type.
+        </p>
+        <ul class="list">
+          <li><strong>Live hardware telemetry in Settings:</strong> Shows HDMI capture availability (free vs held by browser KVM), USB HID keyboard readiness, terminal daemon and calibrated profile count, and an on-demand live OCR preview of what is currently on the target screen.</li>
+          <li><strong>Purpose-built composer:</strong> Selecting a KVM machine swaps out irrelevant multi-agent pickers for the exact model, effort and permission modes supported on the remote side, alongside a live readiness pill before you send a prompt.</li>
+          <li><strong>Isolated sessions &amp; lossless framing:</strong> Each Pocket AI chat maps to its own remote session, streams live tool-use progress while working, sends a real USB <code>Ctrl-C</code> on cancel, and frames structured responses losslessly so long outputs survive terminal pagination without OCR corruption.</li>
+          <li><strong>On-demand lazy folder browsing:</strong> Large monorepos cannot be recursively mirrored upfront over HDMI. Instead, clicking into any unexpanded folder in Pocket AI's folder picker triggers a fast, single-level live directory listing over KVM, caches the discovered subfolders locally on the Pi (with git-repo badges), and makes every revisit instant at arbitrary depth.</li>
+        </ul>
+      </section>
+
+      <section class="article__sec reveal" data-pocket-section="KVM Lessons">
+        <h2>06 · Lessons From the Hardware Layer</h2>
+        <ul class="list">
+          <li><strong>Coordinate single-owner hardware cleanly:</strong> The CSI capture board can only have one active reader. Auto-pausing the browser KVM when its tab goes into the background turned out to be the cleanest arbitration UX — switching from the KVM tab to Pocket AI automatically frees the capture device in seconds with zero manual disconnecting.</li>
+          <li><strong>CPU governors matter even for hardware encoding:</strong> A zero-copy hardware pipeline uses so little CPU (~15%) that Linux's <code>ondemand</code> governor drops the Pi 4 to 700 MHz mid-stream, starving WireGuard packet bursts and cutting frame rate by a third. Running at full clock while actively streaming and auto-pausing to 0% when idle delivers both 50 fps smoothness and cool ~48–51 °C idle temperatures.</li>
+          <li><strong>Measure the real bottleneck before rewriting:</strong> Every major jump — from a 12-second browser MediaSource freeze, to copying capture buffers before scaling, to catching a kernel DMA-BUF import failure in <code>dmesg</code> — came from inspecting real metrics and logs rather than guessing.</li>
+        </ul>
+      </section>
+
+      <footer class="article__foot reveal">
+        <a class="btn" href={base}>← Back to abjelosevic.com</a>
+        <a class="foot-link" href={`${base}privacy/`}>Privacy</a>
+      </footer>
+    </article>
+  </main>
+</Base>
+
+<style>
+  .article-page {
+    padding-block: clamp(2.5rem, 6vw, 4.5rem);
+  }
+
+  .article {
+    max-width: 82ch;
+    display: grid;
+    gap: clamp(2.25rem, 4.5vw, 3.25rem);
+  }
+
+  .back-link {
+    display: inline-block;
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    margin-bottom: 0.75rem;
+  }
+
+  .back-link:hover {
+    color: var(--accent-text);
+  }
+
+  .article__head {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .article__head h1 {
+    font-size: clamp(1.65rem, 3.4vw, 2.45rem);
+    line-height: 1.18;
+  }
+
+  .article__lede {
+    color: var(--text-muted);
+    font-size: 1.04rem;
+    line-height: 1.65;
+  }
+
+  .notice {
+    border: 1px dashed var(--border-strong);
+    background: var(--bg-soft);
+    padding: 0.9rem 1.1rem;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+  }
+
+  .notice strong {
+    color: var(--accent-2);
+  }
+
+  .metrics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr));
+    gap: 0.85rem;
+  }
+
+  .metric {
+    display: grid;
+    gap: 0.25rem;
+    padding: 1rem 1.1rem;
+    border: 1px solid var(--border);
+    background: var(--bg-elev);
+  }
+
+  .metric__val {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: -0.02em;
+  }
+
+  .metric__lbl {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    line-height: 1.4;
+  }
+
+  .article__sec {
+    display: grid;
+    gap: 1rem;
+    padding-top: 1.75rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .article__sec h2 {
+    font-size: clamp(1.25rem, 2.3vw, 1.55rem);
+    color: var(--text);
+  }
+
+  .article__sec h3 {
+    font-size: 1.02rem;
+    color: var(--accent-text);
+    margin-top: 0.4rem;
+  }
+
+  .article__sec p {
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+
+  .article__sec strong {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  .article__sec code {
+    font-family: var(--font-mono);
+    font-size: 0.88em;
+    padding: 0.1rem 0.35rem;
+    border: 1px solid var(--border);
+    background: var(--bg-soft);
+    color: var(--accent-text);
+  }
+
+  .list {
+    display: grid;
+    gap: 0.7rem;
+  }
+
+  .list li {
+    position: relative;
+    padding-left: 1.25rem;
+    color: var(--text-muted);
+    line-height: 1.65;
+  }
+
+  .list li::before {
+    content: '>' / '';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  .diagram {
+    margin: 0.25rem 0 0;
+    padding: 1.1rem 1.2rem;
+    border: 1px dashed var(--border-strong);
+    background: var(--bg-elev);
+    overflow-x: auto;
+    font-size: 0.76rem;
+    line-height: 1.45;
+    color: var(--accent-text);
+  }
+
+  .diagram code {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font-size: inherit;
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    background: var(--bg-elev);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.86rem;
+    text-align: left;
+  }
+
+  th,
+  td {
+    padding: 0.75rem 0.9rem;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+
+  th {
+    color: var(--text);
+    background: var(--bg-soft);
+    font-weight: 650;
+    white-space: nowrap;
+  }
+
+  td {
+    color: var(--text-muted);
+  }
+
+  tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .article__foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-top: 1.5rem;
+    border-top: 1px dashed var(--border-strong);
+  }
+
+  .foot-link {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+  }
+</style>

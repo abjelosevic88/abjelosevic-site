@@ -219,6 +219,17 @@ export const raycast: Project = {
   tags: ['TypeScript', 'React', 'Raycast API', '20 ★'],
 };
 
+export const kvmCaseStudy = {
+  name: 'Raspberry Pi KVM, Terminal-over-HDMI & AI Bridge',
+  href: 'kvm-stack/',
+  badge: 'Architecture write-up · Closed-source hardware build',
+  summary:
+    'Turning a Raspberry Pi 4, an HDMI-to-CSI bridge and USB-C gadget emulation into a 1080p50 browser KVM, a 16 ms OCR terminal streamer, and a first-class AI coding bridge — with zero software installed on the target machine.',
+  detail:
+    'Built in Go from the hardware up: zero-copy V4L2 DMABUF to hardware H.264 over WebRTC, a sub-frame terminal OCR engine streaming binary cell diffs into a native local terminal, and live capture telemetry with on-demand directory browsing inside Pocket AI.',
+  tags: ['Raspberry Pi 4', 'V4L2 DMABUF', 'WebRTC', 'USB HID', 'Go', 'Terminal OCR'],
+};
+
 export const sharedTraits = [
   'Single static Go binary with an embedded SPA',
   'SQLite with WAL and VACUUM INTO backups from the UI, CLI or API',

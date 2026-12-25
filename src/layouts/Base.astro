@@ -7,12 +7,18 @@ interface Props {
   description?: string;
   /** Set on pages that must not be indexed (404). */
   noindex?: boolean;
+  /** Open Graph type ('profile' for home, 'article' for write-ups). */
+  ogType?: 'profile' | 'article';
+  /** Optional extra JSON-LD entry (e.g. TechArticle). */
+  extraJsonLd?: Record<string, unknown>;
 }
 
 const {
   title = `${profile.name} — ${profile.title}`,
   description = profile.description,
   noindex = false,
+  ogType = 'profile',
+  extraJsonLd,
 } = Astro.props;
 
 const site = Astro.site ?? new URL(profile.url);
@@ -49,6 +55,7 @@ const jsonLd = [
     alumniOf: { '@type': 'CollegeOrUniversity', name: 'Faculty of Electrical Engineering, Banja Luka' },
     worksFor: { '@type': 'Organization', name: 'Pocket Homelab', url: pocketHomelab.url },
   },
+  ...(extraJsonLd ? [extraJsonLd] : []),
 ];
 ---
 
@@ -71,7 +78,7 @@ const jsonLd = [
     <meta name="theme-color" content="#0a0e0a" />
     <meta name="color-scheme" content="dark light" />
 
-    <meta property="og:type" content="profile" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content={profile.name} />
     <meta property="og:locale" content="en_US" />
     <meta property="og:title" content={title} />

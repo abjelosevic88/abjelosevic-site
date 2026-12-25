@@ -8,10 +8,12 @@ import {
   ecosystem,
   nativeApps,
   raycast,
+  kvmCaseStudy,
   sharedTraits,
   otherRepos,
 } from '../data/site';
 import { pocketLink } from '../data/track';
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 ---
 
 <section class="section" id="homelab" aria-labelledby="homelab-title" data-pocket-section="Homelab">
@@ -107,8 +109,19 @@ import { pocketLink } from '../data/track';
     </div>
 
     <h3 class="sub-head reveal">Also built</h3>
-    <div class="grid grid--3">
-      <a class="card card--wide reveal" href={raycast.url} target="_blank" rel="noopener">
+    <div class="grid grid--2">
+      <a class="card reveal" href={`${base}${kvmCaseStudy.href}`} data-pocket-event="Open KVM Write-up" data-pocket-prop-where="homelab">
+        <div class="card__top">
+          <h3>{kvmCaseStudy.name}</h3>
+          <span class="card__repo">{kvmCaseStudy.badge}</span>
+        </div>
+        <p class="card__summary">{kvmCaseStudy.summary}</p>
+        <p>{kvmCaseStudy.detail}</p>
+        <div class="tags">
+          {kvmCaseStudy.tags.map((t) => <span class="chip chip--accent">{t}</span>)}
+        </div>
+      </a>
+      <a class="card reveal" href={raycast.url} target="_blank" rel="noopener">
         <div class="card__top">
           <h3>{raycast.name}</h3>
           <span class="card__repo">
