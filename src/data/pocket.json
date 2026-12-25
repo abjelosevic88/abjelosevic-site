@@ -1,41 +1,41 @@
 {
-  "generated": "2026-11-09",
-  "serviceCount": 55,
+  "generated": "2026-11-28",
+  "serviceCount": 72,
   "categories": [
     {
       "id": "platform",
       "name": "Platform",
-      "description": "The hub every app signs in through, plus the pieces that tie the apps together."
+      "description": "The hub every app signs in through, your passwords, plus the pieces that tie the apps together."
     },
     {
       "id": "media",
       "name": "Media",
-      "description": "Films, shows, VR videos, music, photos, podcasts, books, retro games and the tools that keep the library tidy."
+      "description": "Films, shows, VR videos, music, photos and a picture editor, podcasts, books, karaoke, a recorder for your own music, puzzles, tabletop adventures, retro games and games you make yourself."
     },
     {
       "id": "organise",
       "name": "Notes, files and office",
-      "description": "Notes, voice memos, tasks, calendar, contacts, mail and chat, documents and signatures, files, office documents and your own blog."
+      "description": "Notes, voice memos, tasks, calendar, contacts, mail, chat and forums, documents and signatures, files, office documents, slide decks and your own blog."
     },
     {
       "id": "money",
       "name": "Money and things",
-      "description": "Your finances and net worth, invoices, shared costs, the homes you rent out, the car, the house, everything you own, want or have on its way, the cards in your wallet and the dates they run out."
+      "description": "Your finances and net worth, invoices, shared costs, the homes you rent out and their floor plans, the car, the house, everything you own, want or have on its way, the cards in your wallet and the dates they run out."
     },
     {
       "id": "life",
       "name": "Everyday life",
-      "description": "Your day, your family, habits, health, training and what you eat, your pets, your clothes, places, maps and trails, the weather, sport with friends, cooking, travel, other languages and learning."
+      "description": "Your day, your family, habits, health, training and what you eat, your pets, your clothes, places, maps and trails, the weather and the night sky, sport with friends, cooking, travel, other languages, maths and learning, and time capsules for later."
     },
     {
       "id": "work",
       "name": "Work and code",
-      "description": "Projects, time, clients and deals, forms, tables, a job search, reviews, pull requests, codebases and databases."
+      "description": "Projects, time, clients and deals, booking pages, forms, tables, whiteboards, a job search, reviews, pull requests, codebases, databases and your 3D printers."
     },
     {
       "id": "server",
       "name": "The server",
-      "description": "Watch the machines, the web pages you care about and the errors in your apps, reach your computers from anywhere, back them up and know what is on the network."
+      "description": "Watch the machines, your security cameras, the web pages you care about and the errors in your apps, reach your computers from anywhere, back them up and know what is on the network."
     }
   ],
   "apps": [
@@ -45,7 +45,7 @@
       "category": "platform",
       "summary": "The hub of your box: one sign-in for every app, one QR code to set up your phone, and apps that work together.",
       "replaces": [],
-      "version": "0.36.12",
+      "version": "0.50.0",
       "github": "https://github.com/abjelosevic88/pocket-homelab-core"
     },
     {
@@ -54,7 +54,7 @@
       "category": "platform",
       "summary": "A personal home page for your box: your apps, today's tasks and meals, quick capture and widgets in one place.",
       "replaces": [],
-      "version": "0.6.6",
+      "version": "0.9.0",
       "github": "https://github.com/abjelosevic88/pocket-homelab-hub"
     },
     {
@@ -63,7 +63,7 @@
       "category": "platform",
       "summary": "Claude Code and Codex on your own server, from any browser or phone, with approvals and scheduled checks.",
       "replaces": [],
-      "version": "0.87.2",
+      "version": "0.125.1",
       "github": "https://github.com/abjelosevic88/pocket-homelab-ai"
     },
     {
@@ -74,7 +74,7 @@
       "replaces": [
         "n8n"
       ],
-      "version": "0.7.0",
+      "version": "0.9.0",
       "github": "https://github.com/abjelosevic88/pocket-homelab-flows"
     },
     {
@@ -83,7 +83,7 @@
       "category": "platform",
       "summary": "One inbox for every alert your server and apps send, with only what matters reaching your phone.",
       "replaces": [],
-      "version": "0.2.1",
+      "version": "0.5.0",
       "github": "https://github.com/abjelosevic88/pocket-homelab-alerts"
     },
     {
@@ -94,7 +94,7 @@
       "replaces": [
         "SearXNG"
       ],
-      "version": "0.13.0",
+      "version": "0.25.0",
       "github": "https://github.com/abjelosevic88/pocket-homelab-search"
     },
     {
@@ -103,7 +103,7 @@
       "category": "media",
       "summary": "Films and shows for the whole household on top of Jellyfin, with a watch history, watchlist and requests.",
       "replaces": [],
-      "version": "0.5.3",
+      "version": "0.9.0",
       "github": "https://github.com/abjelosevic88/pocket-homelab-watch"
     },
     {
@@ -112,16 +112,16 @@
       "category": "media",
       "summary": "Your music library for the whole household on top of Navidrome, with daily mixes, lyrics and listening stats.",
       "replaces": [],
-      "version": "0.8.1",
+      "version": "0.10.0",
       "github": "https://github.com/abjelosevic88/pocket-homelab-music"
     },
     {
       "slug": "photos",
       "name": "Pocket Photos",
       "category": "media",
-      "summary": "Your household's photos in one calm, private app on top of the Immich server you already run.",
+      "summary": "Your household's photos in one calm, private app: in its own built-in library, or on top of Immich — and you can switch later.",
       "replaces": [],
-      "version": "0.5.1",
+      "version": "0.8.0",
       "github": "https://github.com/abjelosevic88/pocket-homelab-photos"
     },
     {
@@ -132,7 +132,7 @@
       "replaces": [
         "PinePods"
       ],
-      "version": "0.4.5",
+      "version": "0.6.0",
       "github": "https://github.com/abjelosevic88/pocket-homelab-podcasts"
     },
     {
@@ -143,7 +143,7 @@
       "replaces": [
         "Audiobookshelf"
       ],
-      "version": "1.6.1",
+      "version": "1.8.0",
       "github": "https://github.com/abjelosevic88/pocket-homelab-audiobooks"
     },
     {
@@ -155,7 +155,7 @@
         "Calibre-Web",
         "Kavita"
       ],
-      "version": "0.10.0",
+      "version": "0.13.1",
       "github": "https://github.com/abjelosevic88/pocket-homelab-library"
     },
     {
@@ -167,7 +167,7 @@
         "Goodreads",
         "StoryGraph"
       ],
-      "version": "0.23.0",
+      "version": "0.25.0",
       "github": "https://github.com/abjelosevic88/pocket-homelab-bookshelf"
     },
     {
@@ -179,7 +179,7 @@
         "FreshRSS",
         "Karakeep"
       ],
-      "version": "0.1.2",
+      "version": "0.3.0",
       "github": "https://github.com/abjelosevic88/pocket-homelab-reader"
     },
     {
@@ -188,7 +188,7 @@
       "category": "media",
       "summary": "Internet radio from around the world, plus radio channels made from your own music library.",
       "replaces": [],
-      "version": "0.1.2",
+      "version": "0.3.0",
       "github": "https://github.com/abjelosevic88/pocket-homelab-radio"
     },
     {
@@ -199,7 +199,7 @@
       "replaces": [
         "Jellyseerr"
       ],
-      "version": "0.9.1",
+      "version": "0.12.0",
       "github": "https://github.com/abjelosevic88/pocket-homelab-requests"
     },
     {
@@ -208,7 +208,7 @@
       "category": "media",
       "summary": "Keeps your library's subtitles in sync with the audio, automatically, without ever making a file worse.",
       "replaces": [],
-      "version": "0.6.1",
+      "version": "0.6.2",
       "github": "https://github.com/abjelosevic88/pocket-homelab-subtitles"
     },
     {
@@ -217,7 +217,7 @@
       "category": "media",
       "summary": "Your guitar tabs and your practice in one place, with playback, loops, a speed trainer and a practice log.",
       "replaces": [],
-      "version": "0.6.3",
+      "version": "0.8.0",
       "github": "https://github.com/abjelosevic88/pocket-homelab-guitar"
     },
     {
@@ -228,7 +228,7 @@
       "replaces": [
         "Nextcloud Notes"
       ],
-      "version": "0.11.1",
+      "version": "0.17.0",
       "github": "https://github.com/abjelosevic88/pocket-homelab-notes"
     },
     {
@@ -239,7 +239,7 @@
       "replaces": [
         "Wispr Flow"
       ],
-      "version": "0.7.9",
+      "version": "0.10.0",
       "github": "https://github.com/abjelosevic88/pocket-homelab-voice"
     },
     {
@@ -248,7 +248,7 @@
       "category": "organise",
       "summary": "Tasks with areas, lists and smart views, synced to Apple Reminders and other apps over CalDAV.",
       "replaces": [],
-      "version": "0.5.2",
+      "version": "0.8.0",
       "github": "https://github.com/abjelosevic88/pocket-homelab-tasks"
     },
     {
@@ -260,7 +260,7 @@
         "Trello",
         "Nextcloud Deck"
       ],
-      "version": "0.1.3",
+      "version": "0.2.0",
       "github": "https://github.com/abjelosevic88/pocket-homelab-boards"
     },
     {
@@ -269,7 +269,7 @@
       "category": "organise",
       "summary": "A shared calendar for the household that syncs to every phone and pulls in iCloud, Google and Nextcloud.",
       "replaces": [],
-      "version": "0.7.4",
+      "version": "0.9.0",
       "github": "https://github.com/abjelosevic88/pocket-homelab-calendar"
     },
     {
@@ -278,7 +278,7 @@
       "category": "organise",
       "summary": "Everyone you know in one searchable place, synced to every phone over CardDAV.",
       "replaces": [],
-      "version": "0.6.0",
+      "version": "0.9.0",
       "github": "https://github.com/abjelosevic88/pocket-homelab-contacts"
     },
     {
@@ -287,7 +287,7 @@
       "category": "organise",
       "summary": "All your email accounts in one calm inbox, with fast search, snooze, send later and undo send.",
       "replaces": [],
-      "version": "0.3.0",
+      "version": "0.5.0",
       "github": "https://github.com/abjelosevic88/pocket-homelab-email"
     },
     {
@@ -298,7 +298,7 @@
       "replaces": [
         "WhatsApp"
       ],
-      "version": "0.2.2",
+      "version": "0.3.0",
       "github": "https://github.com/abjelosevic88/pocket-homelab-chat"
     },
     {
@@ -309,7 +309,7 @@
       "replaces": [
         "Paperless-ngx"
       ],
-      "version": "0.8.4",
+      "version": "0.10.0",
       "github": "https://github.com/abjelosevic88/pocket-homelab-documents"
     },
     {
@@ -321,7 +321,7 @@
         "DocuSign",
         "Documenso"
       ],
-      "version": "0.1.0",
+      "version": "0.3.0",
       "github": "https://github.com/abjelosevic88/pocket-homelab-sign"
     },
     {
@@ -330,7 +330,7 @@
       "category": "organise",
       "summary": "Your files on your own server, with private folders, shares, a WebDAV drive and encrypted links that expire.",
       "replaces": [],
-      "version": "0.13.1",
+      "version": "0.15.0",
       "github": "https://github.com/abjelosevic88/pocket-homelab-files"
     },
     {
@@ -339,7 +339,7 @@
       "category": "organise",
       "summary": "Open and edit Word, Excel and PowerPoint files in the browser, wherever they are stored.",
       "replaces": [],
-      "version": "0.7.2",
+      "version": "0.9.0",
       "github": "https://github.com/abjelosevic88/pocket-homelab-office"
     },
     {
@@ -348,7 +348,7 @@
       "category": "organise",
       "summary": "Sketches, text diagrams and detailed diagrams in one place, with history and search.",
       "replaces": [],
-      "version": "0.4.1",
+      "version": "0.5.0",
       "github": "https://github.com/abjelosevic88/pocket-homelab-draw"
     },
     {
@@ -357,7 +357,7 @@
       "category": "organise",
       "summary": "Clipboard history, text snippets and search shortcuts on your own server, searchable from every device.",
       "replaces": [],
-      "version": "0.2.4",
+      "version": "0.4.0",
       "github": "https://github.com/abjelosevic88/pocket-homelab-clips"
     },
     {
@@ -369,7 +369,7 @@
         "WordPress",
         "Ghost"
       ],
-      "version": "0.1.1",
+      "version": "0.2.0",
       "github": "https://github.com/abjelosevic88/pocket-homelab-blog"
     },
     {
@@ -381,7 +381,7 @@
         "Firefly III",
         "Firefly Pico"
       ],
-      "version": "0.22.8",
+      "version": "0.24.0",
       "github": "https://github.com/abjelosevic88/pocket-homelab-money"
     },
     {
@@ -393,7 +393,7 @@
         "Ghostfolio",
         "Wealthfolio"
       ],
-      "version": "0.2.0",
+      "version": "0.4.0",
       "github": "https://github.com/abjelosevic88/pocket-homelab-wealth"
     },
     {
@@ -404,7 +404,7 @@
       "replaces": [
         "Invoice Ninja"
       ],
-      "version": "0.14.0",
+      "version": "0.17.0",
       "github": "https://github.com/abjelosevic88/pocket-homelab-invoicing"
     },
     {
@@ -416,7 +416,7 @@
         "Splitwise",
         "Spliit"
       ],
-      "version": "0.7.2",
+      "version": "0.10.0",
       "github": "https://github.com/abjelosevic88/pocket-homelab-cost-split"
     },
     {
@@ -425,7 +425,7 @@
       "category": "money",
       "summary": "The homes you rent out in one place: places and units, tenants and leases, rent due, paid and late, deposits, repairs and inspections, and what each place earns.",
       "replaces": [],
-      "version": "0.1.1",
+      "version": "0.3.0",
       "github": "https://github.com/abjelosevic88/pocket-homelab-rentals"
     },
     {
@@ -436,7 +436,7 @@
       "replaces": [
         "LubeLogger"
       ],
-      "version": "0.11.6",
+      "version": "0.13.0",
       "github": "https://github.com/abjelosevic88/pocket-homelab-garage"
     },
     {
@@ -445,7 +445,7 @@
       "category": "money",
       "summary": "Look after your home: appliances, upkeep that reminds you before it is due, repairs and what they cost, and meter readings.",
       "replaces": [],
-      "version": "0.2.1",
+      "version": "0.5.0",
       "github": "https://github.com/abjelosevic88/pocket-homelab-home"
     },
     {
@@ -454,7 +454,7 @@
       "category": "money",
       "summary": "Everything that runs out, in one list: passports, ID cards, insurance, the car's papers, warranties, domains and subscriptions, each with a reminder in time.",
       "replaces": [],
-      "version": "0.6.0",
+      "version": "0.9.0",
       "github": "https://github.com/abjelosevic88/pocket-homelab-renewals"
     },
     {
@@ -463,7 +463,7 @@
       "category": "money",
       "summary": "A home inventory for the household: what you own, how many, where it is and whose it is.",
       "replaces": [],
-      "version": "0.5.5",
+      "version": "0.7.0",
       "github": "https://github.com/abjelosevic88/pocket-homelab-inventory"
     },
     {
@@ -472,7 +472,7 @@
       "category": "money",
       "summary": "Every parcel in one place: where it is, when it arrives, a push when it is out for delivery, and the last day to send it back.",
       "replaces": [],
-      "version": "0.1.1",
+      "version": "0.3.0",
       "github": "https://github.com/abjelosevic88/pocket-homelab-parcels"
     },
     {
@@ -484,7 +484,7 @@
         "Stocard",
         "Catima"
       ],
-      "version": "0.1.0",
+      "version": "0.3.0",
       "github": "https://github.com/abjelosevic88/pocket-homelab-wallet"
     },
     {
@@ -493,7 +493,7 @@
       "category": "money",
       "summary": "Wishlists and gift ideas that watch prices and stop the family buying the same present twice.",
       "replaces": [],
-      "version": "0.4.4",
+      "version": "0.6.0",
       "github": "https://github.com/abjelosevic88/pocket-homelab-whishlist"
     },
     {
@@ -502,7 +502,7 @@
       "category": "life",
       "summary": "A journal that fills itself in from the other apps on your server, with room for your own words.",
       "replaces": [],
-      "version": "0.40.0",
+      "version": "0.51.1",
       "github": "https://github.com/abjelosevic88/pocket-homelab-day"
     },
     {
@@ -511,7 +511,7 @@
       "category": "life",
       "summary": "The whole household in one place: who picks up the children today, the family's week, chores in turns with stars, shared shopping lists and letters from school read for you.",
       "replaces": [],
-      "version": "0.1.1",
+      "version": "0.2.0",
       "github": "https://github.com/abjelosevic88/pocket-homelab-family"
     },
     {
@@ -520,7 +520,7 @@
       "category": "life",
       "summary": "A habit tracker based on the one-page bullet-journal spread: a month grid, a few scores and one good thing a day.",
       "replaces": [],
-      "version": "0.4.7",
+      "version": "0.6.0",
       "github": "https://github.com/abjelosevic88/pocket-homelab-habit-tracker"
     },
     {
@@ -529,7 +529,7 @@
       "category": "life",
       "summary": "Everything your iPhone and watch record about your health, kept on your own server with goals and trends.",
       "replaces": [],
-      "version": "0.5.1",
+      "version": "0.8.0",
       "github": "https://github.com/abjelosevic88/pocket-homelab-health"
     },
     {
@@ -541,7 +541,7 @@
         "Strong",
         "Hevy"
       ],
-      "version": "0.1.1",
+      "version": "0.2.0",
       "github": "https://github.com/abjelosevic88/pocket-homelab-fitness"
     },
     {
@@ -553,7 +553,7 @@
         "MyFitnessPal",
         "Cronometer"
       ],
-      "version": "0.1.0",
+      "version": "0.3.0",
       "github": "https://github.com/abjelosevic88/pocket-homelab-nutrition"
     },
     {
@@ -562,7 +562,7 @@
       "category": "life",
       "summary": "Look after your pets: each one's papers, vet and food, care that comes back with a reminder, a health log with what it cost, and weight over time.",
       "replaces": [],
-      "version": "0.1.1",
+      "version": "0.3.0",
       "github": "https://github.com/abjelosevic88/pocket-homelab-pets"
     },
     {
@@ -571,7 +571,7 @@
       "category": "life",
       "summary": "Your clothes in one place: what goes with what for your style, today's outfit for the weather and your calendar, the laundry, packing, and what is worth buying.",
       "replaces": [],
-      "version": "0.1.3",
+      "version": "0.3.0",
       "github": "https://github.com/abjelosevic88/pocket-homelab-wardrobe"
     },
     {
@@ -582,7 +582,7 @@
       "replaces": [
         "Dawarich"
       ],
-      "version": "0.3.5",
+      "version": "0.5.0",
       "github": "https://github.com/abjelosevic88/pocket-homelab-movement"
     },
     {
@@ -591,7 +591,7 @@
       "category": "life",
       "summary": "The places you love and the ones you want to try: restaurants, cafés, bars, museums and viewpoints on a list and a map, with every visit and what it cost.",
       "replaces": [],
-      "version": "0.1.2",
+      "version": "0.3.0",
       "github": "https://github.com/abjelosevic88/pocket-homelab-places"
     },
     {
@@ -600,7 +600,7 @@
       "category": "life",
       "summary": "Everything with a place on one map: where you went, your places, trails, trips, photos and payments from your other Pocket apps, each a layer, with your own spots, lines and saved views.",
       "replaces": [],
-      "version": "0.1.0",
+      "version": "0.3.0",
       "github": "https://github.com/abjelosevic88/pocket-homelab-map"
     },
     {
@@ -612,7 +612,7 @@
         "Komoot",
         "AllTrails"
       ],
-      "version": "0.1.4",
+      "version": "0.3.0",
       "github": "https://github.com/abjelosevic88/pocket-homelab-trails"
     },
     {
@@ -621,7 +621,7 @@
       "category": "life",
       "summary": "Guided breathing and meditation on your own server, with a journal that shows what actually calms you.",
       "replaces": [],
-      "version": "0.1.4",
+      "version": "0.4.0",
       "github": "https://github.com/abjelosevic88/pocket-homelab-still"
     },
     {
@@ -630,7 +630,7 @@
       "category": "life",
       "summary": "Recipes, a weekly meal plan, the shopping list and the pantry in one place on your own server.",
       "replaces": [],
-      "version": "0.6.0",
+      "version": "0.7.0",
       "github": "https://github.com/abjelosevic88/pocket-homelab-kitchen"
     },
     {
@@ -641,7 +641,7 @@
       "replaces": [
         "AdventureLog"
       ],
-      "version": "0.13.0",
+      "version": "0.15.0",
       "github": "https://github.com/abjelosevic88/pocket-homelab-travel"
     },
     {
@@ -653,7 +653,7 @@
         "Google Translate",
         "DeepL"
       ],
-      "version": "0.1.3",
+      "version": "0.3.0",
       "github": "https://github.com/abjelosevic88/pocket-homelab-translate"
     },
     {
@@ -662,7 +662,7 @@
       "category": "life",
       "summary": "The weather for your places: now, 48 hours and ten days, air and pollen, warnings with your own limits, advice for your plans and a diary of every day.",
       "replaces": [],
-      "version": "0.3.0",
+      "version": "0.5.0",
       "github": "https://github.com/abjelosevic88/pocket-homelab-weather"
     },
     {
@@ -674,7 +674,7 @@
         "Spond",
         "TeamSnap"
       ],
-      "version": "0.4.6",
+      "version": "0.5.0",
       "github": "https://github.com/abjelosevic88/pocket-homelab-league"
     },
     {
@@ -683,7 +683,7 @@
       "category": "life",
       "summary": "Flashcards with spaced repetition that show each card just before you would forget it.",
       "replaces": [],
-      "version": "0.2.3",
+      "version": "0.3.0",
       "github": "https://github.com/abjelosevic88/pocket-homelab-learn"
     },
     {
@@ -692,7 +692,7 @@
       "category": "life",
       "summary": "Birth charts, a daily horoscope and compatibility, worked out from where the planets really are.",
       "replaces": [],
-      "version": "0.3.5",
+      "version": "0.5.0",
       "github": "https://github.com/abjelosevic88/pocket-homelab-horoscope"
     },
     {
@@ -701,7 +701,7 @@
       "category": "work",
       "summary": "Linear-style issues, boards, projects and roadmaps for a household or a small team.",
       "replaces": [],
-      "version": "0.40.2",
+      "version": "0.52.0",
       "github": "https://github.com/abjelosevic88/pocket-homelab-projects"
     },
     {
@@ -714,7 +714,7 @@
         "Clockify",
         "Kimai"
       ],
-      "version": "0.1.4",
+      "version": "0.3.0",
       "github": "https://github.com/abjelosevic88/pocket-homelab-time"
     },
     {
@@ -726,8 +726,20 @@
         "Pipedrive",
         "HubSpot"
       ],
-      "version": "0.1.1",
+      "version": "0.3.0",
       "github": "https://github.com/abjelosevic88/pocket-homelab-crm"
+    },
+    {
+      "slug": "booking",
+      "name": "Pocket Booking",
+      "category": "work",
+      "summary": "Booking pages people use to pick a free time with you, without an account and without emails back and forth: your hours and your calendar decide what is free.",
+      "replaces": [
+        "Calendly",
+        "Cal.com"
+      ],
+      "version": "0.2.0",
+      "github": "https://github.com/abjelosevic88/pocket-homelab-booking"
     },
     {
       "slug": "forms",
@@ -739,7 +751,7 @@
         "Typeform",
         "Tally"
       ],
-      "version": "0.2.0",
+      "version": "0.3.0",
       "github": "https://github.com/abjelosevic88/pocket-homelab-forms"
     },
     {
@@ -750,7 +762,7 @@
       "replaces": [
         "Airtable"
       ],
-      "version": "0.2.0",
+      "version": "0.4.0",
       "github": "https://github.com/abjelosevic88/pocket-homelab-tables"
     },
     {
@@ -762,7 +774,7 @@
         "Huntr",
         "Teal"
       ],
-      "version": "0.1.0",
+      "version": "0.2.0",
       "github": "https://github.com/abjelosevic88/pocket-homelab-jobs"
     },
     {
@@ -771,7 +783,7 @@
       "category": "work",
       "summary": "Review a PDF together with pinned comments, tracked issues, a strict sign-off and a report of who read what.",
       "replaces": [],
-      "version": "0.7.0",
+      "version": "0.9.0",
       "github": "https://github.com/abjelosevic88/pocket-homelab-review"
     },
     {
@@ -780,7 +792,7 @@
       "category": "work",
       "summary": "Read a pull request as a story, in the order the change makes sense, with one sentence per file.",
       "replaces": [],
-      "version": "0.3.0",
+      "version": "0.11.0",
       "github": "https://github.com/abjelosevic88/pocket-homelab-pr-review"
     },
     {
@@ -789,7 +801,7 @@
       "category": "work",
       "summary": "See how any codebase is built: its structure, who uses what, and every endpoint, table and setting.",
       "replaces": [],
-      "version": "0.2.0",
+      "version": "0.3.0",
       "github": "https://github.com/abjelosevic88/pocket-homelab-blueprint"
     },
     {
@@ -798,7 +810,7 @@
       "category": "work",
       "summary": "Browse, query and safely edit every PostgreSQL, MySQL, Redis and SQLite database on your server.",
       "replaces": [],
-      "version": "0.1.4",
+      "version": "0.2.0",
       "github": "https://github.com/abjelosevic88/pocket-homelab-database"
     },
     {
@@ -810,7 +822,7 @@
         "Beszel",
         "Speedtest Tracker"
       ],
-      "version": "0.6.3",
+      "version": "0.8.0",
       "github": "https://github.com/abjelosevic88/pocket-homelab-monitoring"
     },
     {
@@ -821,7 +833,7 @@
       "replaces": [
         "changedetection.io"
       ],
-      "version": "0.2.2",
+      "version": "0.4.0",
       "github": "https://github.com/abjelosevic88/pocket-homelab-lookout"
     },
     {
@@ -832,7 +844,7 @@
       "replaces": [
         "Sentry"
       ],
-      "version": "0.1.1",
+      "version": "0.4.0",
       "github": "https://github.com/abjelosevic88/pocket-homelab-errors"
     },
     {
@@ -843,7 +855,7 @@
       "replaces": [
         "RomM"
       ],
-      "version": "0.2.4",
+      "version": "0.4.0",
       "github": "https://github.com/abjelosevic88/pocket-homelab-games"
     },
     {
@@ -855,7 +867,7 @@
         "Stash",
         "MeTube"
       ],
-      "version": "0.5.0",
+      "version": "0.6.0",
       "github": "https://github.com/abjelosevic88/pocket-homelab-sphere"
     },
     {
@@ -864,7 +876,7 @@
       "category": "server",
       "summary": "Back up the whole server, copy it off-site, and get a plain answer to whether everything is safe.",
       "replaces": [],
-      "version": "0.3.1",
+      "version": "0.4.0",
       "github": "https://github.com/abjelosevic88/pocket-homelab-backups"
     },
     {
@@ -875,8 +887,20 @@
       "replaces": [
         "NetAlertX"
       ],
-      "version": "0.1.4",
+      "version": "0.2.0",
       "github": "https://github.com/abjelosevic88/pocket-homelab-network"
+    },
+    {
+      "slug": "cameras",
+      "name": "Pocket Cameras",
+      "category": "server",
+      "summary": "Your security cameras on your own server: every camera live, what they saw in one sentence from AI, recordings by day, and an alert on your phone only when it matters.",
+      "replaces": [
+        "Frigate",
+        "Blue Iris"
+      ],
+      "version": "0.4.0",
+      "github": "https://github.com/abjelosevic88/pocket-homelab-cameras"
     },
     {
       "slug": "remote",
@@ -884,8 +908,172 @@
       "category": "server",
       "summary": "Your own computers from a phone or a browser: a Mac, a Windows PC or a Linux terminal over your tailnet, with Wake-on-LAN, file transfers and a log of every session.",
       "replaces": [],
-      "version": "0.3.0",
+      "version": "0.6.3",
       "github": "https://github.com/abjelosevic88/pocket-homelab-remote"
+    },
+    {
+      "slug": "vault",
+      "name": "Pocket Vault",
+      "category": "platform",
+      "summary": "Your passwords, cards, notes and identities on your own server, in the official Bitwarden apps, encrypted on your devices so the server never sees a password.",
+      "replaces": [
+        "Vaultwarden",
+        "Bitwarden"
+      ],
+      "version": "0.2.0",
+      "github": "https://github.com/abjelosevic88/pocket-homelab-vault"
+    },
+    {
+      "slug": "forum",
+      "name": "Pocket Forum",
+      "category": "organise",
+      "summary": "Forums for your family, club, team or community: topics and replies, questions with an accepted answer, events with who is coming, private or public, with real moderation.",
+      "replaces": [
+        "Discourse"
+      ],
+      "version": "0.2.0",
+      "github": "https://github.com/abjelosevic88/pocket-homelab-forum"
+    },
+    {
+      "slug": "slides",
+      "name": "Pocket Slides",
+      "category": "organise",
+      "summary": "Make and give presentations from your own server: reusable layouts and themes, speaker notes, a presenter screen on your phone, and live polls and questions from the audience.",
+      "replaces": [
+        "Google Slides"
+      ],
+      "version": "0.3.0",
+      "github": "https://github.com/abjelosevic88/pocket-homelab-slides"
+    },
+    {
+      "slug": "photolab",
+      "name": "Pocket Photo Lab",
+      "category": "media",
+      "summary": "A picture editor on your own server: crop, fix the light and colour, add text, blur faces, remove backgrounds and save a copy, with the original never changed.",
+      "replaces": [],
+      "version": "0.3.1",
+      "github": "https://github.com/abjelosevic88/pocket-homelab-photo-lab"
+    },
+    {
+      "slug": "karaoke",
+      "name": "Pocket Karaoke",
+      "category": "media",
+      "summary": "Karaoke at home: songs from your files, YouTube or Pocket Music with the words lighting up, in any key, and nights where guests pick songs on their phones.",
+      "replaces": [],
+      "version": "0.2.0",
+      "github": "https://github.com/abjelosevic88/pocket-homelab-karaoke"
+    },
+    {
+      "slug": "jam",
+      "name": "Pocket Jam",
+      "category": "media",
+      "summary": "Record music one layer at a time: a guitar, then the bass over it on headphones, then the voice, all lined up, every take kept, mixed down to one file.",
+      "replaces": [],
+      "version": "0.9.0",
+      "github": "https://github.com/abjelosevic88/pocket-homelab-jam"
+    },
+    {
+      "slug": "gamebuilder",
+      "name": "Pocket Game Builder",
+      "category": "media",
+      "summary": "Make small games without code: draw levels on a grid, give things looks and behaviours, write rules as sentences, then share a link anyone can play.",
+      "replaces": [],
+      "version": "0.2.0",
+      "github": "https://github.com/abjelosevic88/pocket-homelab-game-builder"
+    },
+    {
+      "slug": "puzzlecraft",
+      "name": "Pocket Puzzlecraft",
+      "category": "media",
+      "summary": "Make crosswords, sudoku, word searches, quizzes and more, each checked for one fair answer, then print them or share a link; plus escape rooms and treasure hunts.",
+      "replaces": [],
+      "version": "0.3.0",
+      "github": "https://github.com/abjelosevic88/pocket-homelab-puzzlecraft"
+    },
+    {
+      "slug": "quest",
+      "name": "Pocket Quest",
+      "category": "media",
+      "summary": "Run your fifth-edition tabletop games: character sheets built by the rules, campaigns with game nights, fights with an initiative tracker, fair dice and the rules built in.",
+      "replaces": [],
+      "version": "0.3.0",
+      "github": "https://github.com/abjelosevic88/pocket-homelab-quest"
+    },
+    {
+      "slug": "rooms",
+      "name": "Pocket Rooms",
+      "category": "money",
+      "summary": "Plan your home to scale: rooms, doors, windows and your own furniture by its real size, layouts side by side and in 3D, and a check that the sofa gets through the door.",
+      "replaces": [],
+      "version": "0.3.0",
+      "github": "https://github.com/abjelosevic88/pocket-homelab-rooms"
+    },
+    {
+      "slug": "capsule",
+      "name": "Pocket Capsule",
+      "category": "life",
+      "summary": "Time capsules you keep yourself: letters, photos, recordings and guesses sealed until a day you choose, hidden from everyone, you included, until it opens.",
+      "replaces": [],
+      "version": "0.2.0",
+      "github": "https://github.com/abjelosevic88/pocket-homelab-capsule"
+    },
+    {
+      "slug": "sky",
+      "name": "Pocket Sky",
+      "category": "life",
+      "summary": "Your night sky: whether tonight will be clear and dark, what is up and when, a star map that follows your phone, satellites, comets and eclipses, and a log of what you saw.",
+      "replaces": [],
+      "version": "0.8.0",
+      "github": "https://github.com/abjelosevic88/pocket-homelab-sky"
+    },
+    {
+      "slug": "math",
+      "name": "Pocket Math",
+      "category": "life",
+      "summary": "Sums written the way you think them, with units, money, percentages and dates, plus graphs, geometry, data, ready calculations for home and money, and practice for children.",
+      "replaces": [],
+      "version": "0.3.0",
+      "github": "https://github.com/abjelosevic88/pocket-homelab-math"
+    },
+    {
+      "slug": "whiteboard",
+      "name": "Pocket Whiteboard",
+      "category": "work",
+      "summary": "A whiteboard without edges for thinking together: sticky notes, shapes, arrows, frames and drawings, with everyone's changes live, dot votes, a shared timer and templates.",
+      "replaces": [
+        "Miro"
+      ],
+      "version": "0.6.0",
+      "github": "https://github.com/abjelosevic88/pocket-homelab-whiteboard"
+    },
+    {
+      "slug": "printfarm",
+      "name": "Pocket Print Farm",
+      "category": "work",
+      "summary": "Your 3D printers in one place: what each is printing and when it is done, a queue, models in 3D, spools with what is left, and what every print cost.",
+      "replaces": [
+        "OctoPrint"
+      ],
+      "version": "0.3.0",
+      "github": "https://github.com/abjelosevic88/pocket-homelab-print-farm"
+    },
+    {
+      "slug": "move",
+      "name": "Pocket Move",
+      "category": "platform",
+      "summary": "Moving in and out of your Pocket apps: Google Takeout, Evernote, Notion, iCloud in; one archive of open files out. Go + SQLite,",
+      "replaces": [],
+      "version": "0.1.8",
+      "github": "https://github.com/abjelosevic88/pocket-homelab-move"
+    },
+    {
+      "slug": "devices",
+      "name": "Pocket Devices",
+      "category": "server",
+      "summary": "Self-hosted home for your own hardware: add a device, connect it with a token and change its settings from a web UI. Starts with an ESP32 NTP clock (alarm, chime, outdoor temperature): every setting with proper controls, desired vs reported, commands, live status and history.",
+      "replaces": [],
+      "version": "0.3.0",
+      "github": "https://github.com/abjelosevic88/pocket-homelab-devices"
     }
   ],
   "native": [
@@ -953,6 +1141,23 @@
         "iPhone"
       ],
       "summary": "Your video library on the phone, and VR videos on a flat screen: look around, one eye, or a phone headset."
+    },
+    {
+      "slug": "hub",
+      "name": "Pocket Hub for iPhone, iPad and Mac",
+      "platforms": [
+        "iPhone",
+        "Mac"
+      ],
+      "summary": "Your whole box on one home screen: every Pocket app you may use, opened inside the hub and signed in as you."
+    },
+    {
+      "slug": "jam",
+      "name": "Pocket Jam for iPhone",
+      "platforms": [
+        "iPhone"
+      ],
+      "summary": "Record music layer by layer on the phone: a guitar, then the bass over it on headphones, lined up and kept even without signal."
     }
   ]
 }

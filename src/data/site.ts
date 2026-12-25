@@ -7,7 +7,7 @@ export const profile = {
   tagline: 'Full-stack engineer building LLM-based systems, Go services and self-hosted software.',
   // <meta name="description">: one sentence, ~155 characters, with the terms people search for.
   description:
-    'Aleksandar Bjelošević, Senior Software Engineer and Technology Lead in Banja Luka: LLM and RAG systems, Go and React platforms, and Pocket Homelab, a native app and 80+ self-hosted apps for homelabs.',
+    'Aleksandar Bjelošević, Senior Software Engineer and Technology Lead in Banja Luka: LLM and RAG systems, Go and React platforms, and Pocket Homelab, a native app and 100+ self-hosted apps for homelabs.',
   url: 'https://abjelosevic.com',
   cv: '/cv/Aleksandar-Bjelosevic-CV.pdf',
   bio:
