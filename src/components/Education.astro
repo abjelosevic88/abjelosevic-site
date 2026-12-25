@@ -9,7 +9,7 @@ import { education, profile } from '../data/site';
       <h2 id="education-title">Background</h2>
     </div>
 
-    <div class="grid grid--2">
+    <div class="edu-grid">
       {
         education.map((e) => (
           <div class="card reveal">
@@ -37,6 +37,17 @@ import { education, profile } from '../data/site';
 </section>
 
 <style>
+  .edu-grid {
+    display: grid;
+    gap: 1.1rem;
+  }
+
+  @media (min-width: 860px) {
+    .edu-grid {
+      grid-template-columns: 1.5fr 1fr 1fr;
+    }
+  }
+
   .degree {
     color: var(--text) !important;
     font-weight: 500;

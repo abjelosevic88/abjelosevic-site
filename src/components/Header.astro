@@ -36,6 +36,11 @@ const nav = [
       </button>
     </div>
   </div>
+  <nav class="mob-nav" aria-label="Mobile sections">
+    <div class="container mob-nav__inner">
+      {nav.map((n) => <a href={n.href} aria-current={Astro.url.pathname === n.href ? 'page' : undefined}>{n.label}</a>)}
+    </div>
+  </nav>
 </header>
 
 <script>
@@ -158,9 +163,45 @@ const nav = [
     display: block;
   }
 
+  .mob-nav {
+    border-top: 1px solid var(--border);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .mob-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .mob-nav__inner {
+    display: flex;
+    align-items: center;
+    gap: 0.2rem;
+    padding-block: 0.35rem;
+  }
+
+  .mob-nav a {
+    padding: 0.35rem 0.65rem;
+    color: var(--text-muted);
+    font-size: 0.82rem;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .mob-nav a:hover,
+  .mob-nav a[aria-current='page'] {
+    text-decoration: none;
+    color: var(--accent-text);
+    background: var(--bg-soft);
+  }
+
   @media (min-width: 820px) {
     .nav {
       display: flex;
+    }
+
+    .mob-nav {
+      display: none;
     }
   }
 </style>

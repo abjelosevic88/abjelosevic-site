@@ -58,7 +58,7 @@ const evolution = [
 ];
 ---
 
-<Base title={title} description={description} ogType="article" extraJsonLd={articleLd}>
+<Base title={title} description={description} ogType="article" ogImage="/og-kvm-stack.png" extraJsonLd={articleLd}>
   <Header />
   <main id="main" class="article-page">
     <article class="container article" data-pocket-section="KVM Stack">
@@ -124,38 +124,91 @@ const evolution = [
           next to the target machine with only two cables between them: HDMI into a TC358743 CSI-2 capture bridge, and
           USB-C OTG acting as a composite HID keyboard and mouse.
         </p>
-        <pre class="diagram" role="img" aria-label="System architecture diagram showing personal devices connecting over Tailscale to three services on a Raspberry Pi 4, which connects to the target workstation over physical HDMI and USB-C only"><code>┌─────────────────────────────────────────────────────────────────────────┐
-│                        Personal Laptop / Phone                          │
-│                                                                         │
-│   ┌───────────────────┐  ┌─────────────────────┐  ┌──────────────────┐  │
-│   │   Browser KVM     │  │  Native Terminal    │  │    Pocket AI     │  │
-│   │ WebRTC + Controls │  │  CLI Client (macOS) │  │ KVM Machine UI   │  │
-│   └─────────┬─────────┘  └──────────┬──────────┘  └────────┬─────────┘  │
-└─────────────┼───────────────────────┼──────────────────────┼────────────┘
-              │  Encrypted P2P mesh (Tailscale)              │
-              ▼                       ▼                      ▼
-┌─────────────────────────────────────────────────────────────────────────┐
-│                     Raspberry Pi 4 Hardware Bridge                      │
-│                                                                         │
-│   ┌───────────────────┐  ┌─────────────────────┐  ┌──────────────────┐  │
-│   │  Video &amp; Input    │  │  Terminal OCR       │  │  AI Bridge Shim  │  │
-│   │  Zero-copy V4L2   │  │  Daemon             │  │  Session + Live  │  │
-│   │  DMABUF → H.264   │  │  2-stage cell grid  │  │  Folder Listing  │  │
-│   │  + DataChannels   │  │  + binary cell diff │  │  + Stream Framing│  │
-│   └─────────┬─────────┘  └──────────┬──────────┘  └────────┬─────────┘  │
-│             └───────────────────────┼──────────────────────┘            │
-│                      Single-owner capture arbitration                   │
-│             ┌───────────────────────┴──────────────────────┐            │
-│             ▼                                              ▼            │
-│   [ TC358743 HDMI-to-CSI ]                     [ USB-C Composite HID ]  │
-│   1920×1080 @ 50 fps, EDID                     Keyboard + Abs/Rel Mouse │
-└─────────────┬──────────────────────────────────────────────┬────────────┘
-              │              Physical cables only            │
-              │           (zero software on target)          │
-              ▼                                              ▼
-┌─────────────────────────────────────────────────────────────────────────┐
-│                           Target Workstation                            │
-└─────────────────────────────────────────────────────────────────────────┘</code></pre>
+        <figure class="arch-fig">
+          <svg
+            class="arch-svg"
+            viewBox="0 0 760 448"
+            role="img"
+            aria-label="System architecture diagram showing personal devices connecting over Tailscale to three services on a Raspberry Pi 4, which connects to the target workstation over physical HDMI and USB-C only"
+          >
+            <defs>
+              <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M0 1 L10 5 L0 9 z" fill="var(--accent)" />
+              </marker>
+              <marker id="arr-y" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M0 1 L10 5 L0 9 z" fill="var(--accent-2)" />
+              </marker>
+            </defs>
+
+            <!-- Tier 1: Personal devices -->
+            <rect x="12" y="10" width="736" height="106" fill="var(--bg-elev)" stroke="var(--border-strong)" stroke-dasharray="5 4" />
+            <text x="28" y="34" class="svg-eyebrow">$ personal laptop / phone</text>
+
+            <rect x="28" y="48" width="222" height="54" fill="var(--bg-soft)" stroke="var(--border-strong)" />
+            <text x="139" y="71" text-anchor="middle" class="svg-title">Browser KVM</text>
+            <text x="139" y="90" text-anchor="middle" class="svg-sub">WebRTC + DataChannels</text>
+
+            <rect x="269" y="48" width="222" height="54" fill="var(--bg-soft)" stroke="var(--border-strong)" />
+            <text x="380" y="71" text-anchor="middle" class="svg-title">Native Terminal</text>
+            <text x="380" y="90" text-anchor="middle" class="svg-sub">macOS CLI + binary diff</text>
+
+            <rect x="510" y="48" width="222" height="54" fill="var(--bg-soft)" stroke="var(--border-strong)" />
+            <text x="621" y="71" text-anchor="middle" class="svg-title">Pocket AI</text>
+            <text x="621" y="90" text-anchor="middle" class="svg-sub">First-class KVM machine UI</text>
+
+            <!-- Mesh arrows -->
+            <line x1="139" y1="102" x2="139" y2="152" stroke="var(--accent)" stroke-width="1.6" marker-end="url(#arr)" />
+            <line x1="380" y1="102" x2="380" y2="152" stroke="var(--accent)" stroke-width="1.6" marker-end="url(#arr)" />
+            <line x1="621" y1="102" x2="621" y2="152" stroke="var(--accent)" stroke-width="1.6" marker-end="url(#arr)" />
+            <rect x="242" y="121" width="276" height="22" fill="var(--bg)" />
+            <text x="380" y="136" text-anchor="middle" class="svg-tag">Encrypted P2P mesh (Tailscale)</text>
+
+            <!-- Tier 2: Raspberry Pi 4 -->
+            <rect x="12" y="156" width="736" height="190" fill="var(--bg-elev)" stroke="var(--accent)" stroke-width="1.4" />
+            <text x="28" y="180" class="svg-eyebrow">$ raspberry pi 4 hardware bridge</text>
+
+            <rect x="28" y="194" width="222" height="62" fill="var(--bg-soft)" stroke="var(--border-strong)" />
+            <text x="139" y="216" text-anchor="middle" class="svg-title">Zero-Copy Video</text>
+            <text x="139" y="234" text-anchor="middle" class="svg-sub">V4L2 DMABUF → H.264 M2M</text>
+            <text x="139" y="249" text-anchor="middle" class="svg-sub">1080p50 · adaptive 1–14 Mb/s</text>
+
+            <rect x="269" y="194" width="222" height="62" fill="var(--bg-soft)" stroke="var(--border-strong)" />
+            <text x="380" y="216" text-anchor="middle" class="svg-title">Terminal OCR Daemon</text>
+            <text x="380" y="234" text-anchor="middle" class="svg-sub">2-stage calibrated cell grid</text>
+            <text x="380" y="249" text-anchor="middle" class="svg-sub">~16 ms · pre-flight safety</text>
+
+            <rect x="510" y="194" width="222" height="62" fill="var(--bg-soft)" stroke="var(--border-strong)" />
+            <text x="621" y="216" text-anchor="middle" class="svg-title">AI Bridge Shim</text>
+            <text x="621" y="234" text-anchor="middle" class="svg-sub">Isolated sessions + streaming</text>
+            <text x="621" y="249" text-anchor="middle" class="svg-sub">On-demand lazy folder ls</text>
+
+            <!-- Arbitration bar -->
+            <line x1="139" y1="256" x2="139" y2="274" stroke="var(--border-strong)" stroke-width="1.3" />
+            <line x1="380" y1="256" x2="380" y2="274" stroke="var(--border-strong)" stroke-width="1.3" />
+            <line x1="621" y1="256" x2="621" y2="274" stroke="var(--border-strong)" stroke-width="1.3" />
+            <line x1="139" y1="274" x2="621" y2="274" stroke="var(--border-strong)" stroke-width="1.3" />
+            <rect x="248" y="258" width="264" height="17" fill="var(--bg-elev)" />
+            <text x="380" y="270" text-anchor="middle" class="svg-sub">Single-owner capture arbitration</text>
+
+            <!-- Hardware endpoints -->
+            <rect x="48" y="284" width="290" height="48" fill="var(--bg)" stroke="var(--accent)" />
+            <text x="193" y="305" text-anchor="middle" class="svg-hw">TC358743 HDMI-to-CSI</text>
+            <text x="193" y="322" text-anchor="middle" class="svg-sub">1920×1080 @ 50 fps · custom EDID</text>
+
+            <rect x="422" y="284" width="290" height="48" fill="var(--bg)" stroke="var(--accent-2)" />
+            <text x="567" y="305" text-anchor="middle" class="svg-hw svg-hw--y">USB-C Composite HID</text>
+            <text x="567" y="322" text-anchor="middle" class="svg-sub">Keyboard + Abs/Rel Mouse</text>
+
+            <!-- Physical cables -->
+            <line x1="193" y1="332" x2="193" y2="384" stroke="var(--accent)" stroke-width="1.8" marker-start="url(#arr)" />
+            <line x1="567" y1="332" x2="567" y2="384" stroke="var(--accent-2)" stroke-width="1.8" marker-end="url(#arr-y)" />
+            <text x="380" y="366" text-anchor="middle" class="svg-tag svg-tag--y">Physical HDMI + USB-C only · 0 software on target</text>
+
+            <!-- Tier 3: Target workstation -->
+            <rect x="12" y="388" width="736" height="48" fill="var(--bg-elev)" stroke="var(--border-strong)" stroke-dasharray="5 4" />
+            <text x="380" y="417" text-anchor="middle" class="svg-title">Target Workstation (Locked-Down Host)</text>
+          </svg>
+        </figure>
       </section>
 
       <section class="article__sec reveal" data-pocket-section="KVM Video">
@@ -387,23 +440,54 @@ const evolution = [
     font-weight: 700;
   }
 
-  .diagram {
+  .arch-fig {
     margin: 0.25rem 0 0;
-    padding: 1.1rem 1.2rem;
-    border: 1px dashed var(--border-strong);
-    background: var(--bg-elev);
-    overflow-x: auto;
-    font-size: 0.76rem;
-    line-height: 1.45;
-    color: var(--accent-text);
   }
 
-  .diagram code {
-    padding: 0;
-    border: 0;
-    background: transparent;
-    color: inherit;
-    font-size: inherit;
+  .arch-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    font-family: var(--font-mono);
+  }
+
+  .svg-eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    fill: var(--accent-text);
+  }
+
+  .svg-title {
+    font-size: 13px;
+    font-weight: 650;
+    fill: var(--text);
+  }
+
+  .svg-sub {
+    font-size: 10.5px;
+    fill: var(--text-muted);
+  }
+
+  .svg-tag {
+    font-size: 11px;
+    font-weight: 600;
+    fill: var(--accent-text);
+  }
+
+  .svg-tag--y {
+    fill: var(--accent-2);
+  }
+
+  .svg-hw {
+    font-size: 12.5px;
+    font-weight: 650;
+    fill: var(--accent);
+  }
+
+  .svg-hw--y {
+    fill: var(--accent-2);
   }
 
   .table-wrap {

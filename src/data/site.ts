@@ -143,7 +143,11 @@ export const skills: { group: string; items: string[] }[] = [
   },
   {
     group: 'Infrastructure & ops',
-    items: ['Docker', 'Linux / Unix', 'Shell', 'Nix', 'Jenkins', 'CI/CD', 'AWS CloudFront & S3', 'Kubernetes', 'Networking', 'Prometheus'],
+    items: ['Docker', 'Linux / Unix', 'Shell', 'Nix', 'Tailscale', 'Cloudflare Workers', 'Jenkins', 'CI/CD', 'AWS CloudFront & S3', 'Kubernetes', 'Networking', 'Prometheus'],
+  },
+  {
+    group: 'Systems & hardware',
+    items: ['Raspberry Pi', 'Embedded Linux', 'V4L2 / DMABUF', 'WebRTC', 'H.264', 'USB HID Gadget', 'Terminal OCR'],
   },
   {
     group: 'Practice',

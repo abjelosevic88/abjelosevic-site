@@ -83,18 +83,32 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
       companion views in the app. <a {...pocketLink(`${pocketSite}/apps`, 'homelab-catalogue')} target="_blank" rel="noopener">Full catalogue on pockethomelab.com</a>.
     </p>
 
-    <div class="suite">
+    <div class="suite-bar reveal">
+      <input
+        id="app-search"
+        class="suite-search"
+        type="search"
+        placeholder={`$ filter ${pocketAppCount} apps (e.g. photos, notes, calendar, immich)…`}
+        aria-label={`Filter ${pocketAppCount} Pocket apps`}
+        autocomplete="off"
+        spellcheck="false"
+      />
+      <span id="app-search-count" class="suite-count" aria-live="polite">{pocketAppCount} apps</span>
+      <button id="app-toggle-all" class="btn suite-toggle" type="button">Expand all</button>
+    </div>
+
+    <div class="suite" id="pocket-suite">
       {
-        pocketCategories.map((c, i) => (
-          <details class="cat reveal" open={i === 0}>
+        pocketCategories.map((c) => (
+          <details class="cat reveal">
             <summary>
               <span class="cat__name">{c.name}</span>
-              <span class="cat__count">{c.apps.length}</span>
+              <span class="cat__count" data-total={c.apps.length}>{c.apps.length}</span>
               <span class="cat__desc">{c.description}</span>
             </summary>
             <ul class="apps">
               {c.apps.map((a) => (
-                <li>
+                <li data-search={`${a.name} ${a.summary} ${a.replaces.join(' ')} ${c.name}`.toLowerCase()}>
                   <a {...pocketLink(`${pocketSite}/apps/${a.slug}`, 'homelab-app')} target="_blank" rel="noopener">
                     <span class="app__name">{a.name}</span>
                     <span class="app__summary">{a.summary}</span>
@@ -106,6 +120,7 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
           </details>
         ))
       }
+      <p id="app-search-empty" class="suite-empty" hidden>No Pocket apps match that filter.</p>
     </div>
 
     <h3 class="sub-head reveal">Also built</h3>
@@ -154,6 +169,52 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
     </div>
   </div>
 </section>
+
+<script>
+  const search = document.getElementById('app-search') as HTMLInputElement | null;
+  const countEl = document.getElementById('app-search-count');
+  const toggleBtn = document.getElementById('app-toggle-all') as HTMLButtonElement | null;
+  const emptyEl = document.getElementById('app-search-empty');
+  const suite = document.getElementById('pocket-suite');
+  if (suite) {
+    const cats = [...suite.querySelectorAll<HTMLDetailsElement>('details.cat')];
+    const totalApps = suite.querySelectorAll('li[data-search]').length;
+    const syncToggle = () => {
+      if (!toggleBtn) return;
+      const visible = cats.filter((c) => !c.hidden);
+      const allOpen = visible.length > 0 && visible.every((c) => c.open);
+      toggleBtn.textContent = allOpen ? 'Collapse all' : 'Expand all';
+    };
+    search?.addEventListener('input', () => {
+      const q = search.value.trim().toLowerCase();
+      let shown = 0;
+      for (const cat of cats) {
+        const items = [...cat.querySelectorAll<HTMLLIElement>('li[data-search]')];
+        let catMatches = 0;
+        for (const li of items) {
+          const ok = !q || (li.dataset.search || '').includes(q);
+          li.hidden = !ok;
+          if (ok) catMatches++;
+        }
+        cat.hidden = catMatches === 0;
+        cat.open = q.length > 0 && catMatches > 0;
+        const badge = cat.querySelector<HTMLElement>('.cat__count');
+        if (badge) badge.textContent = String(catMatches);
+        shown += catMatches;
+      }
+      if (countEl) countEl.textContent = q ? `${shown} / ${totalApps} apps` : `${totalApps} apps`;
+      if (emptyEl) emptyEl.hidden = shown > 0;
+      syncToggle();
+    });
+    toggleBtn?.addEventListener('click', () => {
+      const visible = cats.filter((c) => !c.hidden);
+      const open = !visible.every((c) => c.open);
+      for (const cat of visible) cat.open = open;
+      syncToggle();
+    });
+    for (const cat of cats) cat.addEventListener('toggle', syncToggle);
+  }
+</script>
 
 <style>
   .feature {
@@ -371,6 +432,53 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
   .native__platforms {
     color: var(--text-faint);
     font-size: 0.8rem;
+  }
+
+  .suite-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .suite-search {
+    flex: 1 1 240px;
+    min-width: 0;
+    padding: 0.65rem 0.9rem;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-elev);
+    color: var(--text);
+    font: inherit;
+    font-size: 0.9rem;
+  }
+
+  .suite-search::placeholder {
+    color: var(--text-faint);
+  }
+
+  .suite-search:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+
+  .suite-count {
+    font-size: 0.82rem;
+    color: var(--text-faint);
+    white-space: nowrap;
+  }
+
+  .suite-toggle {
+    padding: 0.55rem 0.9rem;
+    font-size: 0.84rem;
+    border-radius: 0;
+  }
+
+  .suite-empty {
+    padding: 1.25rem;
+    border: 1px dashed var(--border-strong);
+    color: var(--text-muted);
+    font-size: 0.9rem;
   }
 
   .suite {
